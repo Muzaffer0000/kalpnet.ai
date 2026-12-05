@@ -74,7 +74,7 @@ function show(p) {
        <p>Ancak bu araç kalp krizini <strong>dışlayamaz</strong>. Şüpheniz varsa, belirtileriniz sürüyorsa ya da kötüleşiyorsa
        vakit kaybetmeden acile gidin veya 112'yi arayın.</p>
        <a class="btn red" href="tel:112">112'yi ara</a>`;
-  $("breath").hidden = urgent;
+  r.insertAdjacentHTML("beforeend", `<p class="small">Bu sonuç deneyseldir; gerçek hastalarla doğrulanmamış bir modele dayanır.</p>`);
   r.focus(); r.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -92,6 +92,17 @@ function breathe() {
   };
   next();
 }
+
+const FS = ["1", "1.25", "1.5"];
+function setFs(v) {
+  document.documentElement.style.setProperty("--fs", v);
+  document.querySelectorAll(".fs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fs === v)));
+  try { localStorage.setItem("fs", v); } catch {}
+}
+document.querySelectorAll(".fs button").forEach(b => b.addEventListener("click", () => setFs(b.dataset.fs)));
+let savedFs = "1";
+try { savedFs = localStorage.getItem("fs") || "1"; } catch {}
+setFs(FS.includes(savedFs) ? savedFs : "1");
 
 async function init() {
   try {

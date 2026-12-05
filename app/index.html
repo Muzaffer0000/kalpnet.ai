@@ -12,6 +12,11 @@
 <body>
 <main>
   <h1>Göğüs Ağrısı Ön Değerlendirme</h1>
+  <div class="fs" role="group" aria-label="Yazı boyutu">
+    <button type="button" data-fs="1" aria-label="Normal yazı">A</button>
+    <button type="button" data-fs="1.25" aria-label="Büyük yazı">A+</button>
+    <button type="button" data-fs="1.5" aria-label="Çok büyük yazı">A++</button>
+  </div>
 
   <section class="card alert" aria-labelledby="red-h">
     <h2 id="red-h">Önce bunu okuyun: acil belirtiler</h2>
@@ -25,22 +30,25 @@
     <a class="btn red" href="tel:112">112'yi ara</a>
   </section>
 
-  <form id="form" class="card" novalidate>
-    <h2>Sorular</h2>
-    <div id="fields"></div>
-    <p id="error" class="err" role="alert" hidden></p>
-    <button class="btn" type="submit">Değerlendir</button>
-  </form>
-
-  <section id="result" class="card" aria-live="polite" tabindex="-1" hidden></section>
-
-  <section id="breath" class="card" hidden>
+  <section id="breath" class="card">
     <h2>Nefes egzersizi (4-4-6)</h2>
-    <p class="small">Burnunuzdan 4 sn nefes alın, 4 sn tutun, 6 sn ağzınızdan verin. Bu, panik hissini yatıştırmaya yardım edebilir; belirtileriniz sürerse acile gidin.</p>
+    <p class="small">Burnunuzdan 4 sn nefes alın, 4 sn tutun, 6 sn ağzınızdan verin. Bu, panik hissini yatıştırmaya yardım edebilir. Yukarıdaki acil belirtilerden biri varsa egzersiz yerine 112'yi arayın; belirtileriniz sürerse acile gidin.</p>
     <div id="circle" aria-hidden="true">Hazır</div>
     <p id="phase" class="small" role="status" aria-live="polite"></p>
     <button id="breath-btn" class="btn sec" type="button">Başlat</button>
   </section>
+
+  <details class="card" id="exp">
+    <summary>Deneysel değerlendirme (doğrulanmamış prototip)</summary>
+    <p class="small warn">Bu bölüm deneyseldir: model yapay (sentetik) veriyle eğitildi ve gerçek hastalarda doğrulanmadı. Sonucu tek başına karar vermek için kullanmayın; belirtileriniz varsa 112'yi arayın.</p>
+    <form id="form" novalidate>
+      <div id="fields"></div>
+      <p id="error" class="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Değerlendir</button>
+    </form>
+  </details>
+
+  <section id="result" class="card" aria-live="polite" tabindex="-1" hidden></section>
 </main>
 <footer>Tıbbi cihaz değildir, tanı koymaz. Sentetik veriyle eğitilmiş bir prototiptir. Verileriniz cihazınızdan çıkmaz.</footer>
 <script type="module" src="app.js"></script>

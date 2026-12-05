@@ -66,7 +66,7 @@ function Breathing() {
   return (
     <View style={s.card}>
       <Text accessibilityRole="header" style={s.h2}>Nefes egzersizi (4-4-6)</Text>
-      <Text style={s.small}>Burnunuzdan 4 sn nefes alın, 4 sn tutun, 6 sn ağzınızdan verin. Bu, panik hissini yatıştırmaya yardım edebilir; belirtileriniz sürerse acile gidin.</Text>
+      <Text style={s.small}>Burnunuzdan 4 sn nefes alın, 4 sn tutun, 6 sn ağzınızdan verin. Bu, panik hissini yatıştırmaya yardım edebilir. Yukarıdaki acil belirtilerden biri varsa egzersiz yerine 112'yi arayın; belirtileriniz sürerse acile gidin.</Text>
       <View style={s.circleBox} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <Animated.View style={[s.circle, { transform: [{ scale }] }]}>
           <Text style={s.circleText}>{phase}</Text>
@@ -87,6 +87,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [p, setP] = useState(null);
   const [resultKey, setResultKey] = useState(0);
+  const [open, setOpen] = useState(false);
   const scroller = useRef(null);
   const pendingScroll = useRef(false);
 
@@ -100,7 +101,7 @@ export default function App() {
     const pr = score(model, x);
     setP(pr);
     pendingScroll.current = true;
-    setResultKey(k => k + 1); // sonuç kartı ve nefes egzersizi yeniden oluşsun
+    setResultKey(k => k + 1); // sonuç kartı yeniden oluşsun
     // iOS accessibilityLiveRegion'ı yok sayar; PWA'daki r.focus() yerine duyur.
     AccessibilityInfo.announceForAccessibility(isUrgent(model, pr)
       ? "Acil kalp kaynaklı olabilir — hemen 112'yi arayın / acile gidin"
@@ -127,9 +128,16 @@ export default function App() {
           <Call />
         </View>
 
+        <Breathing />
+
         <View style={s.card}>
-          <Text accessibilityRole="header" style={s.h2}>Sorular</Text>
-          {broken ? (
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }}
+            accessibilityLabel="Deneysel değerlendirme (doğrulanmamış prototip)" onPress={() => setOpen(o => !o)}
+            style={{ minHeight: 44, justifyContent: "center" }}>
+            <Text style={s.h2}>{open ? "▾ " : "▸ "}Deneysel değerlendirme (doğrulanmamış prototip)</Text>
+          </Pressable>
+          {open && <Text style={[s.small, { color: C.red, fontWeight: "600" }]}>Bu bölüm deneyseldir: model yapay (sentetik) veriyle eğitildi ve gerçek hastalarda doğrulanmadı. Sonucu tek başına karar vermek için kullanmayın; belirtileriniz varsa 112'yi arayın.</Text>}
+          {!open ? null : broken ? (
             <Text style={s.body}>Model yüklenemedi. Acil belirtiniz varsa 112'yi arayın.</Text>
           ) : (
             <>
@@ -181,9 +189,9 @@ export default function App() {
                   <Text style={s.body}>Ancak bu araç kalp krizini <Text style={s.bold}>dışlayamaz</Text>. Şüpheniz varsa, belirtileriniz sürüyorsa ya da kötüleşiyorsa vakit kaybetmeden acile gidin veya 112'yi arayın.</Text>
                 </>
               )}
+              <Text style={s.small}>Bu sonuç deneyseldir; gerçek hastalarla doğrulanmamış bir modele dayanır.</Text>
               <Call />
             </View>
-            {!urgent && <Breathing key={`b${resultKey}`} />}
           </>
         )}
       </ScrollView>
